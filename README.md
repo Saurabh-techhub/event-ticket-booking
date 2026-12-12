@@ -77,7 +77,7 @@ All 72 tests pass (auth 9, events 33, bookings 30). The full output with coverag
 The git history follows Red-Green: each feature has a `test: ... (red)` commit followed by a `feat: ... (green)` commit.
 
 ## My AI Usage
-**Tools used:** Claude (Anthropic, claude.ai chat). No other AI tool.
+**Tools used:** Claude (Anthropic, claude.ai chat). No other AI tool. I used two Claude accounts because of message limits, so the chat history is in two parts.
 
 **How I used it:** I am a beginner at full-stack coding, so I worked with Claude step by step. Claude chose the stack, wrote the failing tests first, then the implementation that made them pass, and generated the React components and Tailwind styling. I created the files in VS Code, ran every command myself, ran the tests, reported errors back, and pushed each commit. Every commit made with Claude's help has a `Co-authored-by` trailer.
 
