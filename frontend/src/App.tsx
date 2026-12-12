@@ -4,6 +4,7 @@ import Navbar, { type Page } from './components/Navbar'
 import AuthPage from './pages/AuthPage'
 import EventsPage from './pages/EventsPage'
 import AdminPage from './pages/AdminPage'
+import BookingsPage from './pages/BookingsPage'
 
 function Shell() {
   const { user } = useAuth()
@@ -20,9 +21,7 @@ function Shell() {
       <main className="mx-auto max-w-6xl px-4 py-8">
                        {current === 'events' && <EventsPage />}
         {current === 'admin' && <AdminPage />}
-        {current === 'bookings' && (
-          <p className="text-slate-500">My Bookings page agle step me banegi.</p>
-        )}
+                {current === 'bookings' && <BookingsPage />}
       </main>
     </div>
   )
