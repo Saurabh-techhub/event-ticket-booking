@@ -7,7 +7,7 @@ import { HttpError } from './errors';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_PASSWORD_LENGTH = 6;
 
-const jwtSecret = () => process.env.JWT_SECRET ?? 'dev-secret-change-me';
+export const jwtSecret = () => process.env.JWT_SECRET ?? 'dev-secret-change-me';
 const adminEmail = () => process.env.ADMIN_EMAIL?.toLowerCase();
 
 interface UserRow {

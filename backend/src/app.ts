@@ -2,6 +2,7 @@ import express, { type NextFunction, type Request, type Response } from 'express
 import cors from 'cors';
 import type { Db } from './db';
 import { authRouter } from './auth';
+import { eventsRouter } from './events';
 import { HttpError } from './errors';
 
 /** Express app banata hai. Db bahar se aata hai, isliye tests apna DB de sakte hain. */
@@ -11,6 +12,7 @@ export function createApp(db: Db) {
   app.use(express.json());
 
   app.use('/api/auth', authRouter(db));
+  app.use('/api/events', eventsRouter(db));
 
   // Saare errors yahin se JSON me jaate hain
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
