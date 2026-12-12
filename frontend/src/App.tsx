@@ -1,7 +1,31 @@
+import { useState } from 'react'
+import { AuthProvider, useAuth } from './auth'
+import Navbar, { type Page } from './components/Navbar'
+import AuthPage from './pages/AuthPage'
+
+function Shell() {
+  const { user } = useAuth()
+  const [page, setPage] = useState<Page>('events')
+
+  if (!user) return <AuthPage />
+
+  // Normal user admin page par na pahunch sake
+  const current: Page = page === 'admin' && user.role !== 'admin' ? 'events' : page
+
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <Navbar page={current} onNavigate={setPage} />
+      <main className="mx-auto max-w-6xl px-4 py-8">
+        <p className="text-slate-500">Page: {current} (agle steps me yahan asli content aayega)</p>
+      </main>
+    </div>
+  )
+}
+
 export default function App() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-indigo-600">
-      <h1 className="text-4xl font-bold text-white">EventHub is ready 🎟️</h1>
-    </div>
+    <AuthProvider>
+      <Shell />
+    </AuthProvider>
   )
 }
