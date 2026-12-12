@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AuthProvider, useAuth } from './auth'
 import Navbar, { type Page } from './components/Navbar'
 import AuthPage from './pages/AuthPage'
+import EventsPage from './pages/EventsPage'
 
 function Shell() {
   const { user } = useAuth()
@@ -16,7 +17,11 @@ function Shell() {
     <div className="min-h-screen bg-slate-50">
       <Navbar page={current} onNavigate={setPage} />
       <main className="mx-auto max-w-6xl px-4 py-8">
-        <p className="text-slate-500">Page: {current} (agle steps me yahan asli content aayega)</p>
+               {current === 'events' ? (
+          <EventsPage />
+        ) : (
+          <p className="text-slate-500">Page: {current} (agle steps me yahan asli content aayega)</p>
+        )}
       </main>
     </div>
   )
