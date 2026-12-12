@@ -1,0 +1,102 @@
+﻿
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/saura/event-ticket-booking/backend[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32mΓ£ô[39m tests/auth.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2232[2mms[22m[39m
+   [32mΓ£ô[39m POST /api/auth/register [2m(6)[22m
+     [33m[2mΓ£ô[22m[39m registers a new user and never returns the password[33m 455[2mms[22m[39m
+   [32mΓ£ô[39m POST /api/auth/login [2m(3)[22m
+     [33m[2mΓ£ô[22m[39m returns a JWT token for correct credentials[33m 507[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects a wrong password with 401[33m 670[2mms[22m[39m
+ [32mΓ£ô[39m tests/events.test.ts [2m([22m[2m33 tests[22m[2m)[22m[33m 14040[2mms[22m[39m
+   [32mΓ£ô[39m POST /api/events [2m(12)[22m
+     [33m[2mΓ£ô[22m[39m lets an admin create an event[33m 615[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m forbids a normal user with 403[33m 535[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects a duplicate event code with 409[33m 581[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects invalid data: missing code[33m 526[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects invalid data: missing name[33m 371[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects invalid data: missing venue[33m 351[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects invalid data: missing category[33m 362[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects invalid data: invalid date[33m 358[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects invalid data: negative price[33m 386[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects invalid data: non-numeric price[33m 359[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects invalid data: negative seats[33m 349[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects invalid data: fractional seats[33m 370[2mms[22m[39m
+   [32mΓ£ô[39m GET /api/events [2m(2)[22m
+     [33m[2mΓ£ô[22m[39m lists only upcoming events, soonest first[33m 360[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m is visible to normal users too[33m 714[2mms[22m[39m
+   [32mΓ£ô[39m GET /api/events/search [2m(8)[22m
+     [33m[2mΓ£ô[22m[39m finds events by partial name, ignoring case[33m 353[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m finds events by partial venue[33m 363[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m finds events by category[33m 451[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m finds events inside a date range[33m 671[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m finds events inside a price range[33m 488[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m combines several filters[33m 412[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m returns an empty list when nothing matches[33m 356[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m is not mistaken for an event id[33m 339[2mms[22m[39m
+   [32mΓ£ô[39m PUT /api/events/:id [2m(6)[22m
+     [33m[2mΓ£ô[22m[39m lets an admin update event details[33m 379[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m allows keeping the same event code on the same event[33m 446[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects a code that belongs to another event with 409[33m 420[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects invalid data with 400[33m 399[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m returns 404 for an unknown event[33m 333[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m forbids a normal user with 403[33m 770[2mms[22m[39m
+   [32mΓ£ô[39m DELETE /api/events/:id [2m(3)[22m
+     [33m[2mΓ£ô[22m[39m lets an admin delete an event[33m 380[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m returns 404 for an unknown event[33m 401[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m forbids a normal user with 403[33m 700[2mms[22m[39m
+ [32mΓ£ô[39m tests/bookings.test.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 18463[2mms[22m[39m
+   [32mΓ£ô[39m POST /api/events/:id/book [2m(12)[22m
+     [33m[2mΓ£ô[22m[39m books tickets, stores the booking and reduces seats[33m 1291[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m requires a login token[33m 558[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m returns 404 for an unknown event[33m 648[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects a ticket count that is zero and leaves seats unchanged[33m 761[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects a ticket count that is negative and leaves seats unchanged[33m 727[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects a ticket count that is fractional and leaves seats unchanged[33m 757[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects a ticket count that is a string and leaves seats unchanged[33m 729[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects a ticket count that is null and leaves seats unchanged[33m 729[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects a ticket count that is missing and leaves seats unchanged[33m 696[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects more tickets than the seats available and leaves seats unchanged[33m 794[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m allows booking exactly the remaining seats, then reports sold out[33m 1099[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects booking an event that has already started[33m 783[2mms[22m[39m
+   [32mΓ£ô[39m POST /api/events/:id/add-seats [2m(8)[22m
+     [33m[2mΓ£ô[22m[39m lets an admin add seats[33m 347[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m forbids a normal user with 403[33m 799[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects a seat count that is zero[33m 426[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects a seat count that is negative[33m 408[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects a seat count that is fractional[33m 363[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects a seat count that is a string[33m 411[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m rejects a seat count that is missing[33m 391[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m returns 404 for an unknown event[33m 376[2mms[22m[39m
+   [32mΓ£ô[39m GET /api/bookings/me [2m(4)[22m
+     [33m[2mΓ£ô[22m[39m lists only my bookings, newest first, with event details[33m 1169[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m keeps the price paid even if the event price changes later[33m 620[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m includes cancelled bookings with their status[33m 582[2mms[22m[39m
+   [32mΓ£ô[39m POST /api/bookings/:id/cancel [2m(6)[22m
+     [33m[2mΓ£ô[22m[39m cancels my booking and returns the tickets to the seats available[33m 590[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m forbids cancelling someone elseΓÇÖs booking with 403[33m 863[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m cannot cancel the same booking twice and does not return seats twice[33m 612[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m cannot cancel once the event has started[33m 608[2mms[22m[39m
+     [33m[2mΓ£ô[22m[39m returns 404 for an unknown booking[33m 306[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m72 passed[39m[22m[90m (72)[39m
+[2m   Start at [22m 22:24:40
+[2m   Duration [22m 20.97s[2m (tests 86%, import 12%, transform 1%, worker 1%)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+----------------|---------|----------|---------|---------|-------------------
+File            | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+----------------|---------|----------|---------|---------|-------------------
+All files       |   97.18 |     92.3 |     100 |   97.67 |                   
+ src            |   97.04 |    92.14 |     100 |   97.56 |                   
+  app.ts        |   71.42 |       25 |     100 |   71.42 | 23-27             
+  auth.ts       |   97.05 |    86.66 |     100 |   96.42 | 49                
+  bookings.ts   |     100 |      100 |     100 |     100 |                   
+  db.ts         |     100 |      100 |     100 |     100 |                   
+  errors.ts     |     100 |      100 |     100 |     100 |                   
+  events.ts     |   98.11 |    94.52 |     100 |     100 | 44,55,82,90       
+  middleware.ts |     100 |      100 |     100 |     100 |                   
+ tests          |     100 |      100 |     100 |     100 |                   
+  helpers.ts    |     100 |      100 |     100 |     100 |                   
+----------------|---------|----------|---------|---------|-------------------
